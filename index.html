@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Pre-Birthday Mumma!</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #fff0f7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  .card {
+    background: linear-gradient(135deg, #fff5f8 0%, #ffeef5 50%, #fff0e8 100%);
+    border-radius: 24px;
+    border: 1.5px solid #ffc8de;
+    padding: 2.5rem 2rem 2rem;
+    text-align: center;
+    max-width: 520px;
+    width: 100%;
+    min-height: 420px;
+    position: relative;
+    overflow: hidden;
+  }
+  .floating-hearts {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; overflow: hidden;
+  }
+  .heart {
+    position: absolute;
+    animation: floatHeart linear infinite;
+    opacity: 0.18;
+  }
+  @keyframes floatHeart {
+    0% { transform: translateY(110%) rotate(0deg); opacity: 0.18; }
+    80% { opacity: 0.18; }
+    100% { transform: translateY(-20%) rotate(20deg); opacity: 0; }
+  }
+  .emoji-row { font-size: 2.2rem; margin-bottom: 0.5rem; letter-spacing: 4px; }
+  h1 {
+    font-size: 2rem; font-weight: 500;
+    color: #d63384;
+    margin-bottom: 0.4rem;
+    font-family: Georgia, serif;
+  }
+  .subtitle {
+    font-size: 1rem; color: #a0517a;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+  }
+  .btn-zone {
+    position: relative;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+  }
+  #clickbtn {
+    position: absolute;
+    background: #ff4d8d;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 14px 36px;
+    font-size: 1.1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.1s;
+    box-shadow: 0 4px 20px rgba(255,77,141,0.35);
+    white-space: nowrap;
+  }
+  #clickbtn:hover { transform: scale(1.03); }
+  #attempts-msg {
+    font-size: 0.82rem; color: #b07090;
+    min-height: 1.2rem;
+    margin-bottom: 0.5rem;
+  }
+  .ticket-section { display: none; text-align: left; }
+  .ticket-section.show { display: block; }
+  .yay {
+    font-size: 1.5rem; font-weight: 500;
+    color: #d63384;
+    text-align: center;
+    margin-bottom: 1rem;
+    font-family: Georgia, serif;
+  }
+  .ticket {
+    background: white;
+    border-radius: 16px;
+    border: 1.5px solid #ffc8de;
+    padding: 1rem 1.2rem;
+    margin-bottom: 0.8rem;
+  }
+  .ticket-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 0.6rem;
+  }
+  .airline-badge {
+    background: #1e3a8a;
+    color: white;
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 0.8rem;
+    font-weight: 500;
+  }
+  .flight-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .city { font-size: 1.3rem; font-weight: 500; color: #1a1a2e; }
+  .time { font-size: 0.85rem; color: #555; margin-top: 2px; }
+  .arrow { font-size: 1.2rem; color: #d63384; }
+  .seats {
+    margin-top: 0.5rem;
+    font-size: 0.82rem;
+    color: #2e7d32;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .booking-note {
+    text-align: center;
+    font-size: 0.8rem;
+    color: #a0517a;
+    margin-top: 0.8rem;
+    line-height: 1.5;
+  }
+  .confetti-container {
+    position: absolute; top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .confetti-piece {
+    position: absolute;
+    width: 8px; height: 8px;
+    border-radius: 2px;
+    animation: confettiFall 2.5s ease-in forwards;
+  }
+  @keyframes confettiFall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(500px) rotate(720deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="card" id="mainCard">
+  <div class="floating-hearts" id="hearts"></div>
+  <div class="confetti-container" id="confetti"></div>
+
+  <div id="mainContent">
+    <div class="emoji-row">🌸 ✈️ 🎂</div>
+    <h1>Happy Pre-Birthday, Mumma!</h1>
+    <p class="subtitle">We've got something special planned for you.<br>A little surprise is waiting just one click away...</p>
+    <div class="btn-zone" id="btnZone">
+      <button id="clickbtn" onclick="handleClick()">Click me!</button>
+    </div>
+    <p id="attempts-msg"></p>
+  </div>
+
+  <div class="ticket-section" id="ticketSection">
+    <p class="yay">Surprise, Mumma! We're going to Goa! 🌊🥥</p>
+
+    <div class="ticket">
+      <div class="ticket-header">
+        <div class="airline-badge">6E-6753</div>
+        <span style="font-size:0.8rem;color:#888;">IndiGo · Round Trip</span>
+      </div>
+      <div class="flight-row">
+        <div>
+          <div class="city">Bengaluru</div>
+          <div class="time">15:15 · Mon, 15 Jun 2026</div>
+        </div>
+        <div class="arrow">✈</div>
+        <div style="text-align:right;">
+          <div class="city">Goa (South)</div>
+          <div class="time">16:35 · Mon, 15 Jun 2026</div>
+        </div>
+      </div>
+      <div class="seats">✅ 3 Seats confirmed</div>
+    </div>
+
+    <div class="ticket">
+      <div class="ticket-header">
+        <div class="airline-badge">6E-6557</div>
+        <span style="font-size:0.8rem;color:#888;">IndiGo · Return</span>
+      </div>
+      <div class="flight-row">
+        <div>
+          <div class="city">Goa (South)</div>
+          <div class="time">20:55 · Thu, 18 Jun 2026</div>
+        </div>
+        <div class="arrow">✈</div>
+        <div style="text-align:right;">
+          <div class="city">Bengaluru</div>
+          <div class="time">22:15 · Thu, 18 Jun 2026</div>
+        </div>
+      </div>
+      <div class="seats">✅ 3 Seats confirmed</div>
+    </div>
+
+    <p class="booking-note">Booking confirmed · Confirmation sent to registered email & phone<br>We love you so much, Mumma! 🎂❤️</p>
+  </div>
+</div>
+
+<script>
+  let attempts = 0;
+  const maxDodges = 5;
+  const btn = document.getElementById('clickbtn');
+  const zone = document.getElementById('btnZone');
+  const msg = document.getElementById('attempts-msg');
+
+  const tauntMessages = [
+    "hehe too slow 😏",
+    "nice try though! 😂",
+    "getting closer..? nope 🙈",
+    "almost had it!! 😆",
+    "okay okay one more try..."
+  ];
+
+  function handleClick() {
+    if (attempts >= maxDodges) {
+      revealTickets();
+      return;
+    }
+    attempts++;
+    msg.textContent = tauntMessages[attempts - 1];
+    if (attempts < maxDodges) {
+      dodgeButton();
+    } else {
+      btn.textContent = "okay fine, click me for real 🥺";
+      btn.style.background = "#2e7d32";
+      btn.style.left = "50%";
+      btn.style.transform = "translateX(-50%)";
+      btn.style.position = "absolute";
+    }
+  }
+
+  function dodgeButton() {
+    const btnW = btn.offsetWidth;
+    const btnH = btn.offsetHeight;
+    const maxX = zone.offsetWidth - btnW;
+    const maxY = zone.offsetHeight - btnH;
+    btn.style.position = "absolute";
+    btn.style.left = (Math.random() * maxX) + "px";
+    btn.style.top = (Math.random() * maxY) + "px";
+    btn.style.transform = "none";
+  }
+
+  function revealTickets() {
+    document.getElementById('mainContent').style.display = 'none';
+    document.getElementById('ticketSection').classList.add('show');
+    launchConfetti();
+  }
+
+  function launchConfetti() {
+    const colors = ['#ff4d8d','#ffcc00','#4fc3f7','#81c784','#ff7043','#ce93d8'];
+    const container = document.getElementById('confetti');
+    for (let i = 0; i < 60; i++) {
+      const el = document.createElement('div');
+      el.className = 'confetti-piece';
+      el.style.left = Math.random() * 100 + '%';
+      el.style.top = '-10px';
+      el.style.background = colors[Math.floor(Math.random() * colors.length)];
+      el.style.animationDelay = (Math.random() * 1.5) + 's';
+      el.style.animationDuration = (2 + Math.random()) + 's';
+      el.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+      container.appendChild(el);
+    }
+  }
+
+  const heartsContainer = document.getElementById('hearts');
+  const heartChars = ['♥', '♡', '✿', '✦'];
+  for (let i = 0; i < 12; i++) {
+    const h = document.createElement('span');
+    h.className = 'heart';
+    h.textContent = heartChars[Math.floor(Math.random() * heartChars.length)];
+    h.style.left = (Math.random() * 90) + '%';
+    h.style.animationDuration = (6 + Math.random() * 8) + 's';
+    h.style.animationDelay = (Math.random() * 8) + 's';
+    h.style.fontSize = (1 + Math.random() * 1.2) + 'rem';
+    heartsContainer.appendChild(h);
+  }
+</script>
+</body>
+</html>
